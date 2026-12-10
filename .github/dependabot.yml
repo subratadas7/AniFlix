@@ -8,8 +8,29 @@ updates:
     labels:
       - "dependencies"
       - "security"
+    groups:
+      expo-compatible-updates:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # Prevent breaking major upgrades outside Expo SDK 58 compatibility
+      - dependency-name: "expo*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@react-native-async-storage/async-storage"
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 3
+    labels:
+      - "ci"
+      - "security"
