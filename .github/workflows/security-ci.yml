@@ -1,0 +1,46 @@
+name: ANIFLIX Security & Quality CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, Typecheck, Security Tests & Web Export
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Expo ESLint
+        run: npx expo lint
+
+      - name: Run TypeScript check
+        run: npx tsc --noEmit
+
+      - name: Run security unit tests
+        run: npm run test:security
+
+      - name: Run Expo Doctor
+        run: npx expo-doctor
+
+      - name: Run production dependency audit (high/critical gate)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Verify web export build
+        run: npx expo export --platform web --output-dir /tmp/aniflix-ci-export && rm -rf /tmp/aniflix-ci-export
