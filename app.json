@@ -9,6 +9,7 @@
     "userInterfaceStyle": "dark",
     "ios": {
       "bundleIdentifier": "com.aniflix.app",
+      "buildNumber": "1",
       "icon": "./assets/expo.icon",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
@@ -16,6 +17,7 @@
     },
     "android": {
       "package": "com.aniflix.app",
+      "versionCode": 1,
       "permissions": [],
       "adaptiveIcon": {
         "backgroundColor": "#0F0F0F",
@@ -36,6 +38,7 @@
     },
     "plugins": [
       "expo-router",
+      "expo-dev-client",
       [
         "expo-splash-screen",
         {
